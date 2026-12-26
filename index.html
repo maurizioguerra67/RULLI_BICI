@@ -8,8 +8,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <style>
-:root{color-scheme:dark;--bg:#11181c;--panel:#1a2429;--line:#31414a;--ink:#f0f4f2;--dim:#a3b3b8;--pow:#f5b83d;--hr:#ff7d78;--slope:#58cba6;--act:#f5b83d;--actink:#1b1503;--bad:#ff8a80}
-@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#f3f6f5;--panel:#fff;--line:#c6d1d2;--ink:#132026;--dim:#52646b;--pow:#a86400;--hr:#c4302b;--slope:#0c7a5b;--act:#132026;--actink:#fff;--bad:#b3261e}}
+:root{color-scheme:dark;--bg:#11181c;--panel:#1a2429;--line:#31414a;--ink:#f0f4f2;--dim:#a3b3b8;--pow:#f5b83d;--hr:#ff7d78;--slope:#58cba6;--sky:#7cc4ff;--vio:#c9a6ff;--ora:#ff9d5c;--act:#f5b83d;--actink:#1b1503;--bad:#ff8a80}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#f3f6f5;--panel:#fff;--line:#c6d1d2;--ink:#132026;--dim:#52646b;--pow:#a86400;--hr:#c4302b;--slope:#0c7a5b;--sky:#0b66a8;--vio:#6f3fb5;--ora:#b34a00;--act:#132026;--actink:#fff;--bad:#b3261e}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,Roboto,sans-serif}
@@ -30,22 +30,21 @@ label{display:block;margin:0 0 12px}label span{display:block;font-size:14px;colo
 .conn{text-align:left;line-height:1.25}.conn b{display:block;font-size:14px}.conn i{font-style:normal;font-size:14px;color:var(--dim)}
 .conn.on{border-color:var(--slope)}.conn.on i{color:var(--slope)}
 #msg{margin:10px 0;padding:10px 12px;border:1px solid var(--bad);border-radius:8px}
-.hero{display:flex;justify-content:space-between;align-items:flex-end;margin:14px 0 6px}
-.hero .n{font-size:84px;line-height:.95;font-weight:700;color:var(--pow)}
-.hero .u{font-size:20px;color:var(--dim)}
 .n,.v,td{font-variant-numeric:tabular-nums}
-.hero .side{text-align:right}.hero .side .v{font-size:34px;font-weight:700;line-height:1.1}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
-.grid>div{padding:8px 2px;border-bottom:1px solid var(--line)}
-.grid span{display:block;font-size:13px;color:var(--dim)}.grid .v{font-size:26px;font-weight:650;line-height:1.15}
-.grid small{font-size:13px;color:var(--dim);font-weight:400}
-.riding #tab-ride,.riding .step{display:flex;flex-direction:column}.riding #links{order:2;margin-top:16px}.riding #modeL{order:3;margin:12px 0 0}.riding .adj{margin-top:0}.riding .grid>div{padding:5px 2px}
-.step{margin:12px 0;padding:10px 0}.step b{font-size:18px}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:0 10px;margin-top:10px}
+.tile{grid-column:span var(--w);min-width:0;padding:6px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;text-align:left}
+.tile>span{font-size:13px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .v{white-space:nowrap;font-weight:700;line-height:1.08;color:var(--c)}.tile small{font-size:13px;color:var(--dim);font-weight:400}
+button.tile{border:1px dashed var(--line);border-radius:8px;padding:6px 8px;background:none;min-height:0}button.tile[aria-pressed=true]{border:2px solid var(--pow);background:var(--panel)}
+#vTiles{gap:8px}#vEd{position:fixed;left:0;right:0;bottom:calc(55px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line);padding:10px 14px;z-index:2}
+#vEd>div{max-width:732px;margin:0 auto 8px}#vEd label{margin:0}.sw{display:flex;gap:6px}.sw button{flex:1;min-width:0;min-height:40px;padding:0;background:var(--k);border:1px solid var(--line)}.sw button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+#tab-view{padding-bottom:210px}.chips{display:flex;flex-wrap:wrap;gap:8px}
+.crow{display:grid;grid-template-columns:1fr 1.2fr 46px 46px;gap:6px;align-items:center;margin-bottom:6px}.crow button{padding:0}
+.step b{font-size:18px}
 .adj{display:grid;grid-template-columns:repeat(2,54px) 1fr repeat(2,54px);gap:6px;align-items:center;margin-top:8px}
 .adj button{padding:0;font-weight:700;min-height:54px}.adj output{text-align:center;font-size:28px;font-weight:700}
-figure{margin:14px 0 0}figcaption{display:flex;justify-content:space-between;font-size:14px;color:var(--dim);margin-bottom:4px}
+figure{min-width:0;margin:14px 0 0}figcaption{display:flex;justify-content:space-between;font-size:14px;color:var(--dim);margin-bottom:4px}
 figcaption b{color:var(--ink)}canvas{display:block;width:100%;height:120px}
-#cPow{height:150px}
 nav,.dock{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);z-index:2}
 nav{display:flex;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
 nav button{flex:1;border:0;background:none;padding:6px 0;font-size:13px;color:var(--dim)}
@@ -59,52 +58,54 @@ nav button[aria-current=page]{color:var(--ink);font-weight:700;box-shadow:inset 
 table{width:100%;border-collapse:collapse}td{padding:7px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-weight:650}
 dialog{border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:min(700px,calc(100% - 20px));max-height:90vh;padding:16px}
 dialog::backdrop{background:#000a}
-@media(orientation:landscape) and (min-width:700px){main{max-width:1100px}.live{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}}
-/* mentre pedali, in verticale: numeri, fase, grafici, poi comandi */
-@media not all and (orientation:landscape) and (min-width:700px){.riding .live{display:flex;flex-direction:column}.riding .live>div,.riding .step{display:contents}.riding #ctx{margin-top:10px;font-size:18px}.riding figure{order:1}.riding .adj{order:2;margin-top:18px}.riding #adjL,.riding #wb{order:2}.riding #modeL{order:3}}
+#adjBox{margin:14px 0}#modeL{margin:16px 0 8px}#phase{display:block;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sheet{position:fixed;left:0;right:0;bottom:calc(75px + env(safe-area-inset-bottom));z-index:3;background:var(--panel);border-top:1px solid var(--line);padding:14px;display:grid;gap:12px}
+#sheet #modeL{margin:0}
+/* mentre pedali: tutto in una pagina */
+.riding{padding:0;height:100dvh;overflow:hidden}
+.riding main{height:calc(100dvh - 75px - env(safe-area-inset-bottom));padding:calc(4px + env(safe-area-inset-top)) 14px 4px;max-width:none}
+.riding #tab-ride{height:100%}.riding .live{height:100%;display:flex;flex-direction:column;overflow:hidden}
+.riding .live>*{flex:none}.riding .tiles{margin-top:0}.riding .tile{padding:calc(5px*var(--k,1)) 0}.riding .tile>span{line-height:1.25}
+.riding #figs{flex:1 1 0;min-height:calc(var(--n,3)*79px);display:flex;flex-direction:column;order:1;gap:5px;padding-top:5px}
+.riding figure{margin:0;flex:1 1 0;min-height:74px;display:flex;flex-direction:column}.riding figure canvas{flex:1 1 0;min-height:0;height:0}.riding figcaption{font-size:13px;margin:0;line-height:1.3}
+.riding #adjBox{order:2;margin:5px 0 0}.riding #adjBox .adj{margin:0}.riding #adjBox button{min-height:44px}.riding #adjBox output{font-size:22px;line-height:1.1}.riding #adjL{margin:0;font-size:12px;line-height:1.3}
+.riding #phase{font-size:15px}
+.riding .nofig{justify-content:space-evenly}
+.riding #msg{position:fixed;top:calc(6px + env(safe-area-inset-top));left:10px;right:10px;margin:0;background:var(--panel);z-index:4}
+.riding .dock button{font-size:16px;padding:8px 6px}
+.seg{display:flex;margin:12px 0}.seg button{flex:1;border-radius:0;padding:8px 4px}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0}.seg button[aria-pressed=true]{background:var(--act);color:var(--actink);font-weight:700}
+@media(orientation:landscape) and (min-width:600px){main{max-width:1100px}
+.riding .live{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;gap:0 22px}.riding .live>*{grid-column:1}.riding #figs{grid-column:2;grid-row:1/span 3;min-height:0}.riding #adjBox{align-self:end}.riding .nofig{grid-template-columns:1fr}
+.riding main{height:calc(100dvh - 58px)}.riding .dock{padding-top:5px;padding-bottom:6px}.riding .dock button{min-height:46px}#sheet{bottom:58px}}
 </style>
 </head>
 <body>
 <main>
 <section id="tab-ride">
+  <div id="top">
   <div class="row" id="links">
     <button class="conn" id="bTr"><b>Rullo</b><i>Tocca per collegare</i></button>
     <button class="conn" id="bHr"><b>Cardio</b><i>Tocca per collegare</i></button>
   </div>
+  </div>
   <div id="msg" role="status" hidden></div>
-  <div class="live">
-    <div>
-      <div class="hero"><div><span class="n" id="vP">–</span> <span class="u">watt</span></div>
-        <div class="side"><div class="dim small" id="lT">Obiettivo</div><div class="v" id="vT">–</div></div></div>
-      <div class="grid">
-        <div><span>Tempo</span><div class="v" id="vTime">0:00</div></div>
-        <div><span>Cadenza</span><div class="v"><b id="vC">–</b> <small>rpm</small></div></div>
-        <div><span>Cardio</span><div class="v" style="color:var(--hr)"><b id="vH">–</b> <small id="vZ">bpm</small></div></div>
-        <div><span>Pendenza</span><div class="v" style="color:var(--slope)"><b id="vG">0,0</b> <small>%</small></div></div>
-        <div><span>Velocità</span><div class="v"><b id="vV">0,0</b> <small>km/h</small></div></div>
-        <div><span>Distanza</span><div class="v"><b id="vD">0,00</b> <small>km</small></div></div>
-        <div><span>Calorie</span><div class="v"><b id="vK">0</b> <small>kcal</small></div></div>
-        <div><span>Media</span><div class="v"><b id="vA">–</b> <small>W</small></div></div>
-        <div><span>Dislivello</span><div class="v"><b id="vU">0</b> <small>m</small></div></div>
-      </div>
-      <div class="step">
-        <label id="modeL"><span>Modalità</span><select id="mode">
+  <div class="live" id="live">
+    <div class="tiles" id="tiles"></div>
+    <label id="modeL"><span>Modalità</span><select id="mode">
           <option value="erg">Potenza fissa (ERG)</option><option value="slope">Pendenza fissa</option>
           <option value="res">Resistenza fissa</option><option value="hr">Cardio costante</option>
           <option value="route">Percorso</option><option value="work">Allenamento</option></select></label>
-        <div id="ctx"></div>
-        <div class="adj"><button id="m2"></button><button id="m1"></button><output id="adj"></output><button id="p1"></button><button id="p2"></button></div>
-        <p class="dim small" id="adjL" style="text-align:center"></p>
-        <div class="row" id="wb" hidden><button id="wBack">Ripeti fase</button><button id="wLong">+1 min</button><button id="wSkip">Salta fase</button></div>
-      </div>
-    </div>
-    <div>
-      <figure><figcaption><b>Potenza (W)</b><span id="xP"></span></figcaption><canvas id="cPow" role="img" aria-label="Grafico della potenza"></canvas></figure>
-      <figure><figcaption><b id="gTit">Pendenza (%)</b><span id="xG"></span></figcaption><canvas id="cGr" role="img" aria-label="Grafico della pendenza"></canvas></figure>
-      <figure><figcaption><b>Cardio (bpm)</b><span id="xH"></span></figcaption><canvas id="cHr" role="img" aria-label="Grafico del cardio"></canvas></figure>
-      <figure><figcaption><b>Cadenza (rpm)</b><span></span></figcaption><canvas id="cCad" role="img" aria-label="Grafico della cadenza" style="height:90px"></canvas></figure>
+    <div id="ctx"></div>
+    <div id="adjBox"><div class="adj"><button id="m2"></button><button id="m1"></button><output id="adj"></output><button id="p1"></button><button id="p2"></button></div><p class="dim small" id="adjL" style="text-align:center"></p></div>
+    <div class="row" id="wb" hidden><button id="wBack">Ripeti fase</button><button id="wLong">+1 min</button><button id="wSkip">Salta fase</button></div>
+    <div id="figs">
+      <figure id="f_p"><figcaption><b>Potenza (W)</b><span id="xP"></span></figcaption><canvas id="cPow" role="img" aria-label="Grafico della potenza"></canvas></figure>
+      <figure id="f_g"><figcaption><b id="gTit">Pendenza (%)</b><span id="xG"></span></figcaption><canvas id="cGr" role="img" aria-label="Grafico della pendenza"></canvas></figure>
+      <figure id="f_h"><figcaption><b>Cardio (bpm)</b><span id="xH"></span></figcaption><canvas id="cHr" role="img" aria-label="Grafico del cardio"></canvas></figure>
+      <figure id="f_c"><figcaption><b>Cadenza (rpm)</b><span></span></figcaption><canvas id="cCad" role="img" aria-label="Grafico della cadenza"></canvas></figure>
     </div>
   </div>
+  <div id="sheet" hidden></div>
 </section>
 
 <section id="tab-work" hidden><h1>Allenamenti</h1>
@@ -141,10 +142,25 @@ dialog::backdrop{background:#000a}
   <p class="dim small">FTP: la potenza che riesci a tenere per circa un'ora. Se la lasci vuota uso una stima prudente dal peso; puoi misurarla con il “Test a rampa”.</p>
   <p class="dim small">Limite di potenza: l'app non chiederà mai al rullo più di questi watt. Realismo salite: al 50% una salita del 10% si sente come una del 5%.</p>
   <p class="dim small">Calorie: calcolate dal lavoro misurato dal rullo, con un'efficienza del 24%. Se il rullo non è collegato uso cardio, peso, età e sesso. È sempre una stima.</p>
+  <h2>Schermata</h2><button id="goV" style="width:100%">Personalizza la schermata</button>
   <h2>Prova</h2><button id="demo" style="width:100%">Prova l'app senza rullo (dati finti)</button>
 </section>
+
+<section id="tab-view" hidden><h1>Personalizza la schermata</h1>
+  <p class="dim">Ogni tipo di uscita ha la sua schermata. Mentre pedali sta tutto in una pagina: grafici e testi si adattano da soli allo spazio.</p>
+  <div class="seg" id="vSeg"><button data-k="work">Allenamento</button><button data-k="route">Percorso</button><button data-k="free">Libera</button></div>
+  <button class="main" id="vPrev" style="width:100%;margin-bottom:12px">Guarda l’anteprima</button>
+  <p class="dim small">Tocca un campo per spostarlo o cambiarne colore, testo e larghezza.</p>
+  <div class="tiles" id="vTiles"></div>
+  <h2>Aggiungi un campo</h2><div class="chips" id="vAdd"></div>
+  <h2>Grafici</h2><div id="vCh"></div>
+  <label style="margin-top:14px"><span>Tasti + e − nella pagina</span><select id="vAdj"><option value="1">Visibili</option><option value="0">Solo dentro Comandi</option></select></label>
+  <p class="dim small">Il grafico della pendenza compare solo quando c’è una pendenza da mostrare.</p>
+  <button id="vCopy" style="width:100%;margin-bottom:8px">Copia questa schermata sulle altre due</button>
+  <div class="row"><button id="vReset" class="warn">Ripristina</button><button id="vDone" class="main">Fatto</button></div>
+  <div id="vEd" hidden></div></section>
 </main>
-<div class="dock" id="dock"><div class="row"><button class="main" id="go">Inizia</button><button id="end" class="warn" hidden>Termina</button></div></div>
+<div class="dock" id="dock"><div class="row"><button class="main" id="go">Inizia</button><button id="more" hidden>Comandi</button><button id="end" class="warn" hidden>Termina</button></div></div>
 <nav id="nav"><button data-t="ride">Pedala</button><button data-t="work">Allenamenti</button><button data-t="route">Percorsi</button><button data-t="hist">Storico</button><button data-t="prof">Profilo</button></nav>
 <dialog id="dlg"></dialog>
 
@@ -244,7 +260,7 @@ const WK=[
  {id:'w10',name:'Test a rampa (FTP)',ramp:true,s:[E(5,46),...Array.from({length:18},(_,i)=>E(1,52+6*i)),]}];
 function synth(id,name,km,fn){const n=Math.round(km*50),e=[0];for(let i=1;i<=n;i++)e.push(e[i-1]+.2*fn(i/n));return{id,name,step:20,e,own:false}}
 const RT=[synth('r1','Colline dolci',12,x=>3.2*Math.sin(x*Math.PI*8)),synth('r2','Salita regolare 6 km al 5%',6,()=>5),synth('r3','Muro finale',8,x=>x<.5?2:x<.8?5:9.5),synth('r4','Pianura con strappi',15,x=>(x*6%1)>.86?6:(x*6%1)>.72?-6:.1)];
-let works=[...WK],routes=[...RT];
+WK.unshift(WK.pop());let works=[...WK],routes=[...RT];
 const wOf=(o,v)=>o.t==='watt'?v:v*ftp()/100,yOf=(o,v)=>o.t==='erg'?v:o.t==='watt'?v/ftp()*100:50+v*6,w5=p=>Math.max(30,Math.round(ftp()*p/500)*5),toW=o=>o.t==='erg'?{...o,t:'watt',a:w5(o.a),b:w5(o.b)}:{...o};
 const dur=w=>w.s.reduce((a,s)=>a+s.d,0),climb=e=>{let u=0;for(let i=1;i<e.length;i++)u+=Math.max(0,e[i]-e[i-1]);return u};
 function gradeAt(r,x){const i=clamp(Math.floor(x/r.step),0,r.e.length-2);return clamp((r.e[i+1]-r.e[i])/r.step*100,-15,20)}
@@ -305,7 +321,7 @@ async function finish(){if(S.rec.length<10){if(!confirm('Uscita di pochi secondi
   if(S.st==='run')pause();const r=pack(),ramp=work&&work.ramp&&mode==='work'&&!r.demo;S=blank();S.v=0;
   try{await db('rides','put',r);await db('kv','delete','cur')}catch(e){say('Non riesco a salvare sul telefono: scarica subito il file .FIT.',0)}
   renderAll();openRide(r,ramp)}
-$('go').onclick=()=>S.st==='run'?pause():start();$('end').onclick=()=>{if(confirm('Terminare e salvare l’uscita?'))finish()};
+$('go').onclick=()=>pv?(pv=false,mode=pvMode,$('mode').value=mode,renderAll(),tab('view')):S.st==='run'?pause():start();$('end').onclick=()=>{if(confirm('Terminare e salvare l’uscita?'))finish()};
 $('demo').onclick=()=>{demo=true;conn();tab('ride');say('Prova con dati finti: il rullo non viene usato.')};
 function pack(){const r=S.rec,m=i=>{const v=r.map(x=>x[i]).filter(x=>x!==null);return v.length?[v.reduce((a,b)=>a+b,0)/v.length,Math.max(...[0],...v.length<60000?v:[0])]:[null,null]};
   let np=null;const pw=r.map(x=>x[2]??0);if(pw.length>=60){let s=0,q=0,n=0;for(let i=0;i<pw.length;i++){s+=pw[i];if(i>=30)s-=pw[i-30];if(i>=29){q+=(s/30)**4;n++}}np=Math.round((q/n)**.25)}
@@ -335,7 +351,7 @@ function tick(){
       if(h===null){T.hrW=Math.min(T.hrW,ftp()*.45);say('Non ricevo il cardio: tengo una potenza bassa.')}
       else T.hrW=clamp(T.hrW+clamp((T.hr-h)*.5,-12,5),ftp()*.3,ftp())}}
     const q=plan();S.g=q.k==='slope'?q.v:0;physics(p||0,S.g,dt);
-    if(mode==='route'&&S.rx>=(route.e.length-1)*route.step){say('Percorso completato. Continua in pianura o termina.',0);mode='slope';T.slope=0;$('mode').value='slope';ctx()}
+    if(mode==='route'&&S.rx>=(route.e.length-1)*route.step){say('Percorso completato. Continua in pianura o termina.',0);mode='slope';T.slope=0;$('mode').value='slope';renderAll()}
     target();
     const sec=Math.floor(Date.now()/1000)-S.start;
     if(sec>S.lastRec){S.lastRec=sec;S.rec.push([sec,Math.round(S.t),p,c,h,+S.v.toFixed(2),+S.dist.toFixed(1),+S.alt.toFixed(1),+S.g.toFixed(1),q.k==='erg'?q.v:null]);
@@ -345,6 +361,65 @@ function tick(){
 async function finishWork(){const w=work;mode='work';beep(520);await finish();mode='work';work=w;$('mode').value='work';target();renderAll()}
 setInterval(tick,1000);
 addEventListener('beforeunload',e=>{if(S.st!=='idle')e.preventDefault()});
+
+/* ---------- campi personalizzabili ---------- */
+const FD={p:['Potenza','watt','185'],t:['Obiettivo','W','180'],time:['Tempo','','42:15'],c:['Cadenza','rpm','88'],h:['Cardio','bpm','136'],g:['Pendenza','%','4,5'],v:['Velocità','km/h','27,4'],d:['Distanza','km','18,32'],k:['Calorie','kcal','412'],a:['Potenza media','W','172'],u:['Dislivello','m','240'],wkg:['Watt per kg','W/kg','2,4'],ha:['Cardio medio','bpm','131'],kj:['Lavoro','kJ','414'],ph:['Fine fase','','3:20'],left:['Al termine','','17:45'],clock:['Ora','','18:30']};
+const COL={ink:'Bianco o nero',pow:'Giallo',hr:'Rosso',slope:'Verde',sky:'Azzurro',vio:'Viola',ora:'Arancione',dim:'Grigio'},SIZE={20:'Piccolo',26:'Normale',36:'Grande',52:'Molto grande',84:'Gigante'},WID={2:'Un terzo',3:'Metà',4:'Due terzi',6:'Intera'},CH={p:['Potenza','cPow'],g:['Pendenza o profilo','cGr'],h:['Cardio','cHr'],c:['Cadenza','cCad']},CHS={0:'Nascosto',90:'Basso',130:'Normale',210:'Alto'};
+const F=(k,s=26,w=2,c='ink')=>({k,s,w,c}),D=(f,ch)=>({f,ch,adj:1}),DV=()=>({
+ work:D([F('p',84,4,'pow'),F('t',36),F('ph'),F('left'),F('time'),F('c'),F('h',26,2,'hr'),F('k')],[['p',210],['g',90],['h',130],['c',90]]),
+ route:D([F('p',84,4,'pow'),F('t',36,2,'slope'),F('left'),F('v'),F('h',26,2,'hr'),F('c'),F('time'),F('k'),F('d'),F('u'),F('a')],[['g',210],['p',130],['h',90],['c',0]]),
+ free:D([F('p',84,4,'pow'),F('t',36),F('time'),F('c'),F('h',26,2,'hr'),F('v'),F('d'),F('k'),F('a'),F('u'),F('wkg')],[['p',130],['g',130],['h',130],['c',90]])});
+function okV(o){try{const f=o.f.filter((x,i,a)=>FD[x.k]&&COL[x.c]&&SIZE[x.s]&&WID[x.w]&&a.findIndex(y=>y.k===x.k)===i),ch=o.ch.filter((x,i,a)=>CH[x[0]]&&CHS[x[1]]&&a.findIndex(y=>y[0]===x[0])===i);return f.length&&ch.length===4?{f,ch,adj:o.adj===0?0:1}:null}catch{return null}}
+const VS=DV();try{const o=JSON.parse(localStorage.view||'null');if(o)for(const k in VS)VS[k]=okV(o.f?JSON.parse(JSON.stringify(o)):o[k])||VS[k]}catch{}
+const vk=()=>mode==='work'||mode==='route'?mode:'free',cur=()=>VS[vk()];
+const fc=(k,d)=>css('--'+(cur().f.find(x=>x.k===k)?.c||d));
+function mkTile(f,tag){const e=document.createElement(tag);e.className='tile';e.style.setProperty('--w',f.w);e.style.setProperty('--c',`var(--${f.c})`);e.innerHTML='<span></span><div class="v"><b></b> <small></small></div>';e.f=f;return e}
+function setTile(e,d){const[n,v,u]=e.last=d;const[a,b]=e.children,[x,y]=b.children;if(a.textContent!==n)a.textContent=n;const again=x.textContent.length!==v.length||y.textContent!==u||!e.fit;x.textContent=v;y.textContent=u;
+  if(again&&b.clientWidth){let z=Math.round(e.f.s*(e.parentNode.id==='tiles'?pageK:1));for(let i=0;i<5;i++){b.style.fontSize=z+'px';if(b.scrollWidth<=b.clientWidth)break;z=Math.max(12,Math.floor(z*b.clientWidth/b.scrollWidth*.97))}e.fit=true}}
+let built='',pageK=1,pv=false;const riding=()=>S.st!=='idle'||pv;
+function build(){const V=cur(),b=$('tiles'),rd=riding();built=vk()+rd;b.innerHTML='';for(const f of V.f){const e=mkTile(f,'div');e.id='v_'+f.k;b.append(e)}
+  for(const[k,h]of V.ch){const g=$('f_'+k),c=g.querySelector('canvas');c.style.height=rd?'':h+'px';g.style.flexGrow=h||1;g.hidden=!h;$('figs').append(g)}
+  // in sella i comandi meno usati vanno nel pannello "Comandi"
+  const L=$('live'),sh=$('sheet');if(rd){sh.append($('top'),$('modeL'),$('wb'));if(!V.adj)sh.append($('adjBox'));else L.append($('adjBox'))}
+  else{sh.hidden=true;$('tab-ride').prepend($('top'));L.insertBefore($('modeL'),$('ctx'));$('ctx').after($('adjBox'),$('wb'))}}
+// riduce o ingrandisce i testi finché la pagina è piena ma non serve scorrere
+function fitPage(){const L=$('live'),T0=$('tiles'),put=k=>{pageK=k;T0.style.setProperty('--k',k);for(const e of T0.children){e.fit=false;setTile(e,e.last)}};
+  if(!riding()){L.classList.remove('nofig');put(1);return}
+  const n=[...$('figs').children].filter(f=>!f.hidden).length;$('figs').style.setProperty('--n',n);$('figs').hidden=!n;L.classList.toggle('nofig',!n);
+  const over=()=>L.scrollHeight>L.clientHeight+1;let k=1;put(k);
+  while(over()&&k>.4)put(k=+(k-.06).toFixed(2));
+  if(k===1&&(!n||matchMedia('(orientation:landscape) and (min-width:600px)').matches)){while(k<2.4){put(k+.1);if(over()){put(k);break}k=+(k+.1).toFixed(2)}}}
+function read(k,q,p,c,h){const dash='–';switch(k){
+  case'p':return['Potenza',String(p??dash),'watt'];
+  case't':return q.k==='erg'?['Obiettivo',String(q.v),'W']:q.k==='res'?['Resistenza',String(q.v),'%']:['Pendenza',f1(q.v),'%'];
+  case'time':return['Tempo',hms(S.t),''];case'c':return['Cadenza',String(c??dash),'rpm'];
+  case'h':return['Cardio',String(h??dash),h?'bpm Z'+(h<hrmax()*.6?1:h<hrmax()*.7?2:h<hrmax()*.8?3:h<hrmax()*.9?4:5):'bpm'];
+  case'g':return['Pendenza',f1(q.k==='slope'?q.v:0),'%'];case'v':return['Velocità',f1(S.v*3.6),'km/h'];case'd':return['Distanza',f1(S.dist/1000,2),'km'];
+  case'k':return['Calorie',String(Math.round(S.kcal)),'kcal'];case'a':return['Potenza media',S.t>1&&S.J?String(Math.round(S.J/S.t)):dash,'W'];case'u':return['Dislivello',String(Math.round(S.up)),'m'];
+  case'wkg':return['Watt per kg',p===null?dash:f1(p/(+P.weight||75)),'W/kg'];case'ha':{let n=0,t=0;for(const x of S.rec)if(x[4]!==null){t+=x[4];n++}return['Cardio medio',n?String(Math.round(t/n)):dash,'bpm']}
+  case'kj':return['Lavoro',String(Math.round(S.J/1000)),'kJ'];
+  case'ph':{const s=mode==='work'&&curStep();return['Fine fase',s?hms(Math.ceil(s.d-S.wt)):dash,'']}
+  case'left':if(mode==='route'&&route)return['All’arrivo',f1(Math.max(0,(route.e.length-1)*route.step-S.rx)/1000),'km'];if(mode==='work'&&work)return['Al termine',hms(Math.ceil(S.ph?S.ph.slice(S.wi).reduce((x,o)=>x+o.d,-S.wt):dur(work))),''];return['Al termine',dash,''];
+  case'clock':return['Ora',new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}),'']}}
+function saveV(){try{localStorage.view=JSON.stringify(VS)}catch{}built=''}
+let sel=null,ed='work';
+function paintV(){const V=VS[ed];for(const x of $('vSeg').children)x.setAttribute('aria-pressed',x.dataset.k===ed);$('vAdj').value=V.adj;const b=$('vTiles');b.innerHTML='';for(const f of V.f){const e=mkTile(f,'button');e.setAttribute('aria-pressed',sel===f.k);e.onclick=()=>{sel=sel===f.k?null:f.k;paintV()};b.append(e);const d=FD[f.k];setTile(e,[d[0],d[2],d[1]])}
+  const a=$('vAdd');a.innerHTML='';for(const k in FD)if(!V.f.some(f=>f.k===k)){const x=document.createElement('button');x.textContent='+ '+FD[k][0];x.onclick=()=>{V.f.push(F(k));sel=k;saveV();paintV()};a.append(x)}
+  if(!a.children.length)a.textContent='Li stai già usando tutti.';
+  const c=$('vCh');c.innerHTML='';V.ch.forEach((o,i)=>{const d=document.createElement('div');d.className='crow';d.innerHTML=`<b>${CH[o[0]][0]}</b><select aria-label="Altezza">${Object.entries(CHS).map(([v,n])=>`<option value="${v}" ${+v===o[1]?'selected':''}>${n}</option>`).join('')}</select><button aria-label="Sposta su" ${i?'':'disabled'}>▲</button><button aria-label="Sposta giù" ${i<3?'':'disabled'}>▼</button>`;
+    d.children[1].onchange=e=>{o[1]=+e.target.value;saveV()};const mv=n=>()=>{V.ch.splice(i,1);V.ch.splice(i+n,0,o);saveV();paintV()};d.children[2].onclick=mv(-1);d.children[3].onclick=mv(1);c.append(d)});
+  const E=$('vEd'),f=V.f.find(x=>x.k===sel);E.hidden=!f;if(!f)return;const i=V.f.indexOf(f),op=(o,v)=>Object.entries(o).map(([a,n])=>`<option value="${a}" ${+a===v?'selected':''}>${n}</option>`).join('');
+  E.innerHTML=`<div class="row"><button id="eL" ${i?'':'disabled'}>◀ Prima</button><button id="eN2" ${i<V.f.length-1?'':'disabled'}>Dopo ▶</button><button id="eD" class="warn" ${V.f.length>1?'':'disabled'}>Togli</button></div>
+   <div class="row"><label><span>Testo</span><select id="eSz">${op(SIZE,f.s)}</select></label><label><span>Larghezza</span><select id="eW">${op(WID,f.w)}</select></label></div>
+   <div class="sw">${Object.entries(COL).map(([k,n])=>`<button data-c="${k}" style="--k:var(--${k})" aria-label="${n}" title="${n}" aria-pressed="${k===f.c}"></button>`).join('')}</div>`;
+  const done=()=>{saveV();paintV()},mv=n=>()=>{V.f.splice(i,1);V.f.splice(i+n,0,f);done()};$('eL').onclick=mv(-1);$('eN2').onclick=mv(1);$('eD').onclick=()=>{V.f.splice(i,1);sel=null;done()};
+  $('eSz').onchange=e=>{f.s=+e.target.value;done()};$('eW').onchange=e=>{f.w=+e.target.value;done()};E.querySelector('.sw').onclick=e=>{const k=e.target.dataset.c;if(k){f.c=k;done()}}}
+$('goV').onclick=()=>{ed=vk();tab('view')};$('vDone').onclick=()=>tab('ride');$('vSeg').onclick=e=>{const k=e.target.dataset.k;if(k){ed=k;sel=null;paintV()}};
+$('vAdj').onchange=e=>{VS[ed].adj=+e.target.value;saveV()};
+$('vCopy').onclick=()=>{if(confirm('Sostituire le altre due schermate con questa?')){for(const k in VS)if(k!==ed)VS[k]=JSON.parse(JSON.stringify(VS[ed]));saveV();say('')}};
+$('vReset').onclick=()=>{if(confirm('Riportare questa schermata a quella iniziale?')){VS[ed]=DV()[ed];sel=null;saveV();paintV()}};
+let pvMode;$('vPrev').onclick=()=>{pvMode=mode;if(vk()!==ed)mode=ed==='free'?'erg':ed;if(mode==='work')work=work||works[0];if(mode==='route')route=route||routes[0];pv=true;tab('ride')};
+$('more').onclick=()=>{$('sheet').hidden=!$('sheet').hidden};
 
 /* ---------- schermata ---------- */
 const DEF={erg:['Obiettivo','W',5,20],slope:['Pendenza','%',.5,2],res:['Resistenza','%',1,5],hr:['Cardio obiettivo','bpm',1,5],route:['Durezza (come cambiare rapporto)','',1,2],work:['Intensità dell’allenamento','%',1,5]};
@@ -358,28 +433,24 @@ $('wSkip').onclick=()=>{if(!curStep())return;if(S.wi<S.ph.length-1){cut();target
 $('wBack').onclick=()=>{if(!curStep())return;const prev=S.wt<5&&S.wi>0?S.ph[S.wi-1]:null,me=cut();S.ph.splice(S.wi,0,...(prev?[{...(prev.full||prev)},me]:[me]));target();live()};$('wLong').onclick=()=>{const s=curStep();if(s){s.d+=60;live()}};
 function ctx(){const d=DEF[mode];$('adjL').textContent=d[0];$('m2').textContent='−'+f1(d[3],0);$('p2').textContent='+'+f1(d[3],0);$('m1').textContent='−'+String(d[2]).replace('.',',');$('p1').textContent='+'+String(d[2]).replace('.',',');
   $('wb').hidden=!(mode==='work'&&S.st!=='idle');
-  const c=$('ctx');c.innerHTML='';if(S.st==='idle'&&(mode==='work'||mode==='route')){const l=document.createElement('label'),s=document.createElement('select');l.innerHTML=`<span>${mode==='work'?'Allenamento':'Percorso'}</span>`;
+  const c=$('ctx');c.innerHTML='';if(!riding()&&(mode==='work'||mode==='route')){const l=document.createElement('label'),s=document.createElement('select');l.innerHTML=`<span>${mode==='work'?'Allenamento':'Percorso'}</span>`;
     const L0=mode==='work'?works:routes,cur=mode==='work'?(work=work||works[0]):(route=route||routes[0]);
     for(const o of L0){const p=document.createElement('option');p.value=o.id;p.textContent=o.name;p.selected=o===cur;s.append(p)}
     s.onchange=()=>{const o=L0.find(q=>q.id===s.value);mode==='work'?work=o:route=o;live()};l.append(s);c.append(l)}
   else if(mode==='work'){c.innerHTML='<b id="phase"></b>'}}
 function live(){if($('tab-ride').hidden)return;
   const p=fresh(L.p,L.pt,4000),c=fresh(L.c,L.ct,4000),h=fresh(L.h,L.ht,8000),q=plan();
-  $('vP').textContent=p??'–';$('vC').textContent=c??'–';$('vH').textContent=h??'–';
-  $('vZ').textContent=h?'bpm Z'+(h<hrmax()*.6?1:h<hrmax()*.7?2:h<hrmax()*.8?3:h<hrmax()*.9?4:5):'bpm';
-  $('lT').textContent=q.k==='erg'?'Obiettivo':q.k==='res'?'Resistenza':'Pendenza';$('vT').textContent=q.k==='erg'?q.v+' W':q.k==='res'?q.v+'%':f1(q.v)+'%';
-  $('vTime').textContent=hms(S.t);$('vG').textContent=f1(q.k==='slope'?q.v:0);$('vV').textContent=f1(S.v*3.6);$('vD').textContent=f1(S.dist/1000,2);$('vK').textContent=Math.round(S.kcal);
-  $('vA').textContent=S.t>1&&S.J?Math.round(S.J/S.t):'–';$('vU').textContent=Math.round(S.up);
+  const nw=built!==vk()+riding();if(nw)build();for(const e of $('tiles').children)setTile(e,pv?[FD[e.f.k][0],FD[e.f.k][2],FD[e.f.k][1]]:read(e.f.k,q,p,c,h));
   const v=T[KEY[mode]];$('adj').textContent=mode==='route'?(v>0?'+':'')+v:String(v).replace('.',',')+(DEF[mode][1]==='%'?'%':' '+DEF[mode][1]);
-  const ph=$('phase');if(ph){const s=curStep(),x=S.ph&&S.ph[S.wi+1],d=o=>o.t!=='slope'?`${capW(wOf(o,o.a)*T.scale/100)}${o.a!==o.b?'→'+capW(wOf(o,o.b)*T.scale/100):''} W`:`${f1(o.a)}%`;ph.textContent=s?`Fase ${S.wi+1} di ${S.ph.length}: ancora ${hms(Math.ceil(s.d-S.wt))}. ${x?'Poi '+d(x)+' per '+hms(x.d):'Ultima fase'}`:''}
-  drawLive()}
-function renderAll(){const i=S.st==='idle';document.body.classList.toggle('riding',!i);$('go').textContent=S.st==='run'?'Pausa':i?'Inizia':'Riprendi';$('end').hidden=i;conn();ctx();live()}
+  const ph=$('phase');if(ph){const s=curStep(),x=S.ph&&S.ph[S.wi+1],d=o=>o.t!=='slope'?`${capW(wOf(o,o.a)*T.scale/100)}${o.a!==o.b?'→'+capW(wOf(o,o.b)*T.scale/100):''} W`:`${f1(o.a)}%`;ph.textContent=s?`Fase ${S.wi+1}/${S.ph.length}: ancora ${hms(Math.ceil(s.d-S.wt))}${x?', poi '+d(x)+' per '+hms(x.d):', ultima'}`:pv?'Fase 3/5: ancora 3:20, poi 120 W per 5:00':''}
+  drawLive(nw)}
+function renderAll(){const i=S.st==='idle',rd=riding();document.body.classList.toggle('riding',rd);$('go').textContent=pv?'Chiudi anteprima':S.st==='run'?'Pausa':i?'Inizia':'Riprendi';$('end').hidden=i;$('more').hidden=!rd||pv;conn();built='';ctx();live()}
 
 /* ---------- grafici ---------- */
 const nice=m=>{for(const s of[5,10,20,50,100,150,200,250,300,400,500,600,800,1000,1500,2000,3000,5000])if(m<=s)return s;return m};
 function prep(cv){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1,W=r.width,H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);const g=cv.getContext('2d');g.scale(d,d);g.font='12px system-ui,sans-serif';return{g,W,H,l:36,b:18,t:6}}
 function axes(k,y0,y1,xl,dec=0){const{g,W,H,l,b,t}=k;g.strokeStyle=css('--line');g.fillStyle=css('--dim');g.lineWidth=1;g.textAlign='right';g.textBaseline='middle';
-  for(const f of[0,.5,1]){const y=Math.round(H-b-(H-b-t)*f)+.5;g.beginPath();g.moveTo(l,y);g.lineTo(W,y);g.stroke();const v=y0+(y1-y0)*f;g.fillText(f1(v,Number.isInteger(v)?0:dec||1),l-5,y)}
+  for(const f of H-b-t<34?[0,1]:[0,.5,1]){const y=Math.round(H-b-(H-b-t)*f)+.5;g.beginPath();g.moveTo(l,y);g.lineTo(W,y);g.stroke();const v=y0+(y1-y0)*f;g.fillText(f1(v,Number.isInteger(v)?0:dec||1),l-5,y)}
   g.textBaseline='bottom';xl.forEach((s,i)=>{g.textAlign=['left','center','right'][i];g.fillText(s,l+(W-l)*i/2,H)})}
 function line(k,pts,x0,x1,y0,y1,col,o={}){const{g,W,H,l,b,t}=k,X=v=>l+(W-l)*(v-x0)/(x1-x0||1),Y=v=>H-b-(H-b-t)*(clamp(v,y0,y1)-y0)/(y1-y0||1);
   const n=Math.max(1,Math.floor(pts.length/1200));g.strokeStyle=g.fillStyle=col;g.lineWidth=o.w||2;g.lineJoin='round';g.setLineDash(o.dash||[]);
@@ -392,21 +463,23 @@ function profile(cv,r,x){const k=prep(cv),n=r.e.length,{g,W,H,l,b,t}=k;let a=Inf
   axes(k,y0,y1,['0',f1(km/2)+' km',f1(km)+' km']);const pts=r.e.map((v,i)=>[i,v]);line(k,pts,0,n-1,y0,y1,css('--slope'),{fill:.25});line(k,pts,0,n-1,y0,y1,css('--slope'));
   if(x!==undefined){const X=l+(W-l)*clamp(x/r.step/(n-1),0,1),Y=H-b-(H-b-t)*(altAt(r,x)-y0)/(y1-y0);g.strokeStyle=css('--ink');g.lineWidth=2;g.beginPath();g.moveTo(X,t);g.lineTo(X,H-b);g.stroke();g.fillStyle=css('--ink');g.beginPath();g.arc(X,Y,5,0,7);g.fill()}}
 function charts(rec,ids,o){const[cP,cG,cH,cC]=ids,x0=o.x0,x1=o.x1,xl=[hms(x0),hms((x0+x1)/2),hms(x1)],S1=i=>rec.map(r=>[r[1],r[i]]);
-  let k=prep(cP),top=nice(Math.max(100,maxOf(rec,2,0),maxOf(rec,9,0),o.plan?Math.max(...o.plan.map(q=>q[1]??0)):0)*1.05);axes(k,0,top,xl);
+  let k,top=nice(Math.max(100,maxOf(rec,2,0),maxOf(rec,9,0),o.plan?Math.max(...o.plan.map(q=>q[1]??0)):0)*1.05);if(cP){k=prep(cP);axes(k,0,top,xl);
   if(o.plan){line(k,o.plan,x0,x1,0,top,css('--dim'),{fill:.28})}else line(k,S1(9),x0,x1,0,top,css('--dim'),{dash:[5,4],w:1.5});
-  line(k,S1(2),x0,x1,0,top,css('--pow'));
+  line(k,S1(2),x0,x1,0,top,fc('p','pow'))}
   if(cG){k=prep(cG);let hi=4,lo=0;for(const r of rec){hi=Math.max(hi,r[8]);lo=Math.min(lo,r[8])}hi=Math.ceil(hi/2)*2;lo=Math.floor(lo/2)*2;axes(k,lo,hi,xl);line(k,S1(8),x0,x1,lo,hi,css('--slope'),{fill:.25,base:0});line(k,S1(8),x0,x1,lo,hi,css('--slope'))}
-  if(cH){k=prep(cH);axes(k,60,200,xl);line(k,S1(4),x0,x1,60,200,css('--hr'))}
+  if(cH){k=prep(cH);axes(k,60,200,xl);line(k,S1(4),x0,x1,60,200,fc('h','hr'))}
   if(cC){k=prep(cC);axes(k,0,120,xl);line(k,S1(3),x0,x1,0,120,css('--dim'))}}
-function drawLive(){const w=mode==='work'&&(S.ph||(work&&work.s));let o,rec=S.rec;
+function drawLive(nw){const w=mode==='work'&&(S.ph||(work&&work.s));let o,rec=S.rec;
   if(w){const[pl,tot]=wkPts(w,T.scale/100);o={x0:0,x1:Math.max(tot,S.t),plan:pl}}
   else{const e=Math.max(600,S.t);o={x0:e-600,x1:e};rec=rec.slice(-620).filter(r=>r[1]>=o.x0)}
   $('xP').textContent=w?'grigio: programma':'tratteggio: obiettivo';
-  const R=mode==='route'&&route;charts(rec,[$('cPow'),R?null:$('cGr'),$('cHr'),$('cCad')],o);
-  $('gTit').textContent=R?'Profilo del percorso (m)':'Pendenza (%)';$('xG').textContent=R?`${f1(Math.max(0,(route.e.length-1)*route.step-S.rx)/1000)} km all’arrivo`:'';if(R)profile($('cGr'),R,S.rx)}
+  const R=mode==='route'&&route,H=Object.fromEntries(cur().ch),on=k=>H[k]?$(CH[k][1]):null;
+  const sl=H.g&&(R||mode==='slope'||(w&&w.some(x=>x.t==='slope'))||rec.some(x=>x[8]));if($('f_g').hidden===!!sl||nw){$('f_g').hidden=!sl;fitPage()}
+  charts(rec,[on('p'),R||!sl?null:$('cGr'),on('h'),on('c')],o);
+  $('gTit').textContent=R?'Profilo del percorso (m)':'Pendenza (%)';$('xG').textContent=R?`${f1(Math.max(0,(route.e.length-1)*route.step-S.rx)/1000)} km all’arrivo`:'';if(R&&sl)profile($('cGr'),R,S.rx)}
 
 /* ---------- elenchi ---------- */
-function tab(t){for(const b of $('nav').children){const on=b.dataset.t===t;$('tab-'+b.dataset.t).hidden=!on;on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}$('dock').hidden=t!=='ride';scrollTo(0,0);({ride:renderAll,work:listW,route:listR,hist:listH,prof:showP})[t]()}
+function tab(t){for(const x of document.querySelectorAll('main>section'))x.hidden=x.id!=='tab-'+t;for(const b of $('nav').children)b.dataset.t===(t==='view'?'prof':t)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');if(t==='view')sel=null;$('sheet').hidden=true;$('dock').hidden=t!=='ride';scrollTo(0,0);({ride:renderAll,work:listW,route:listR,hist:listH,prof:showP,view:paintV})[t]()}
 $('nav').onclick=e=>{const t=e.target.dataset.t;if(t)tab(t)};
 function item(box,title,sub,btns){const d=document.createElement('div');d.className='item';d.innerHTML=`<b>${esc(title)}</b><p class="dim small">${esc(sub)}</p>`;const cv=document.createElement('canvas');d.append(cv);const r=document.createElement('div');r.className='row';for(const[t,f,c]of btns){const b=document.createElement('button');b.textContent=t;b.className=c||'';b.onclick=f;r.append(b)}d.append(r);box.append(d);return cv}
 function mini(cv,pts,x1,y0,y1,col){const k=prep(cv);k.l=0;k.b=0;line(k,pts,0,x1,y0,y1,col,{fill:.55})}
@@ -459,13 +532,13 @@ function fit(r){const out=[],E0=631065600,u=(n,v)=>{for(let i=0;i<n;i++)out.push
   const c1=crc(h);h.push(c1&255,c1>>8);const all=h.concat(out),c2=crc(all);all.push(c2&255,c2>>8);return new Uint8Array(all)}
 
 /* ---------- avvio ---------- */
-(async()=>{tab(P.set?'ride':'prof');
+(async()=>{build();tab(P.set?'ride':'prof');
   if(!P.set)$('pNote').textContent='Benvenuto! Compila il profilo e salva: poi colleghi il rullo.';
   if(!navigator.bluetooth)say('Qui il Bluetooth non è disponibile. Apri la pagina in Chrome per Android, da un indirizzo https.',0);
   try{works.push(...await db('works','getAll'));routes.push(...await db('routes','getAll'));const c=await db('kv','get','cur');
     if(c&&c.r&&S.st==='idle'){await db('rides','put',c.r);await db('kv','delete','cur');say('Ho recuperato l’ultima uscita interrotta: è nello Storico.')}
     navigator.storage?.persist?.()}catch(e){say('Questo browser non permette di salvare i dati: scarica il file .FIT a fine uscita.',0)}
-  addEventListener('resize',()=>live());
+  addEventListener('resize',()=>{built='';live()});
   if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})})();
 </script>
 </body>
